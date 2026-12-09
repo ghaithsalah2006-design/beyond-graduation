@@ -3,25 +3,150 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#12243a" />
+  <meta name="theme-color" content="#f8f6f0" />
   <meta name="description" content="Beyond Graduation — منصة تساعد الخريجين على اكتساب المهارات والاستعداد للحياة المهنية." />
   <title>ما بعد التخرج | Beyond Graduation</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500&amp;display=swap" />
+  <script>
+    const preferredTheme = matchMedia('(prefers-color-scheme: dark)');
+    function themeChoice() {
+      try { return localStorage.getItem('bgTheme'); } catch { return null; }
+    }
+    function selectedTheme() {
+      const saved = themeChoice();
+      return saved === 'light' || saved === 'dark' ? saved : preferredTheme.matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = selectedTheme();
+  </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
     :root{--navy:#13263d;--navy2:#1d3652;--gold:#d3b16d;--gold2:#ead7ad;--ink:#18283a;--muted:#718096;--paper:#f5f7fa;--white:#fff;--line:#e6ebf1;--green:#2c8b70;--shadow:0 16px 45px rgba(18,36,58,.08);--radius:20px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,24px);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-family:Manrope,sans-serif;font-weight:800;font-size:18px;box-shadow:0 6px 18px #13263d28}.brand-name{font-family:Manrope,'IBM Plex Sans Arabic',sans-serif;font-weight:800;letter-spacing:.3px;color:var(--navy);font-size:16px}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.nav{display:flex;gap:7px;align-items:center}.nav button{border:0;background:transparent;color:#657387;padding:10px 13px;border-radius:11px;font-size:13px;font-weight:600}.nav button.active,.nav button:hover{background:#f1f4f7;color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{height:40px;width:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-size:17px}.avatar{height:39px;width:39px;border-radius:50%;background:#e9dfc9;color:var(--navy);display:grid;place-items:center;font-weight:700}.mobile-menu{display:none}.main{max-width:1240px;margin:auto;padding:30px 26px 70px}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{color:#a07c39;font-size:12px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}.eyebrow:before{content:'';height:2px;width:24px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,4.2vw,48px);line-height:1.25;color:#fff;margin:15px 0 14px;max-width:620px}h2{font-size:25px;color:var(--navy);margin-bottom:8px}h3{font-size:17px;color:var(--navy);margin-bottom:8px}.muted{color:var(--muted)}.small{font-size:12px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102239 0%,#1c3956 70%,#254866 100%);border-radius:27px;padding:48px 52px;color:#fff;min-height:345px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;box-shadow:var(--shadow)}.hero:after{content:'';position:absolute;width:400px;height:400px;border:1px solid #ffffff14;border-radius:50%;left:-105px;top:-145px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}.hero-copy{position:relative;z-index:1}.hero p{color:#d0d9e3;line-height:1.9;max-width:600px;font-size:15px;margin-bottom:24px}.hero-kicker{display:inline-flex;gap:8px;align-items:center;color:var(--gold2);background:#ffffff10;border:1px solid #ffffff20;padding:7px 12px;border-radius:999px;font-size:12px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:#172a40}.btn-light{background:#ffffff13;color:#fff;border:1px solid #ffffff35}.btn-primary{background:var(--navy);color:#fff}.btn-outline{background:#fff;color:var(--navy);border:1px solid var(--line)}.hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:220px}.orbit{width:205px;height:205px;border-radius:50%;border:1px solid #ffffff35;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff13,transparent 68%)}.orbit:before,.orbit:after{content:'';position:absolute;border:1px solid #ffffff24;border-radius:50%;inset:17px}.orbit:after{inset:-18px;border-style:dashed;opacity:.6}.orbit-core{width:116px;height:116px;border-radius:30px;transform:rotate(-8deg);background:linear-gradient(145deg,#e8d5a7,#bf9850);display:grid;place-items:center;color:#14283f;font-family:Manrope,sans-serif;font-size:35px;font-weight:800;box-shadow:0 16px 40px #0004}.orbit-tag{position:absolute;background:#fff;color:var(--navy);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;box-shadow:0 7px 25px #0002}.tag-one{top:4px;right:-12px}.tag-two{bottom:14px;left:-24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:36px 0 17px}.section-head p{margin:0;color:var(--muted);font-size:13px}.text-link{border:0;background:transparent;color:#9a7739;font-weight:700;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 18px;display:flex;gap:13px;align-items:center}.stat-icon{height:42px;width:42px;border-radius:13px;background:#f4f0e7;display:grid;place-items:center;font-size:19px}.stat strong{font-family:Manrope,sans-serif;font-size:21px;color:var(--navy);display:block}.stat span{font-size:11px;color:var(--muted)}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s;box-shadow:0 4px 18px rgba(18,36,58,.025)}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d8c69e}.course-card{cursor:pointer;min-height:190px;display:flex;flex-direction:column}.course-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.course-icon{height:46px;width:46px;border-radius:14px;background:#f2f4f7;display:grid;place-items:center;font-size:21px}.course-count{font-size:11px;color:var(--muted)}.course-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 15px}.course-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9a7739;font-weight:700}.progress-track{height:6px;background:#edf0f4;border-radius:8px;overflow:hidden;margin-top:11px}.progress-fill{height:100%;background:var(--gold);border-radius:8px;transition:width .3s}.continue{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 23px}.continue .meta{font-size:11px;color:var(--muted);margin-bottom:5px}.continue h3{margin:0 0 5px}.continue p{margin:0;color:var(--muted);font-size:12px}.continue .btn{white-space:nowrap}.banner-note{background:#f0eadc;border:1px solid #e9dfc8;color:#66512a;padding:14px 17px;border-radius:14px;font-size:12px;line-height:1.8;margin-top:18px}.page-title{background:#fff;border:1px solid var(--line);border-radius:21px;padding:25px 28px;margin-bottom:22px}.page-title h1{color:var(--navy);font-size:30px;margin:8px 0}.page-title p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px;flex-wrap:wrap}.search{position:relative;flex:1;max-width:390px}.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 40px 12px 14px;outline:none;color:var(--ink)}.search:before{content:'⌕';position:absolute;right:14px;top:6px;font-size:23px;color:#8b98a8}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:11px;color:#64748b}.filter.active{background:var(--navy);border-color:var(--navy);color:#fff}.path-layout{display:grid;grid-template-columns:1fr 300px;gap:18px}.side-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;height:max-content}.side-panel h3{margin-bottom:14px}.side-item{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f2f5;font-size:12px}.side-item:last-child{border:0}.side-item b{color:var(--navy)}.day-phase{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;margin-bottom:14px}.phase-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.phase-label{font-size:11px;color:#9a7739;font-weight:700}.phase-meta{font-size:11px;color:var(--muted)}.task-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}.task{display:flex;gap:10px;align-items:flex-start;border:1px solid #edf0f4;border-radius:12px;padding:12px;font-size:12px;line-height:1.6}.task input{accent-color:var(--green);margin-top:3px;width:15px;height:15px}.task.done{background:#f4faf7;color:#67877a;text-decoration:line-through}.quiz-box{max-width:760px;margin:auto}.question-count{font-size:12px;color:var(--muted);margin-bottom:12px}.question{font-size:21px;line-height:1.6;color:var(--navy);margin-bottom:20px}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);background:#fff;text-align:right;padding:15px 17px;border-radius:13px;color:#34465b;font-size:13px}.answer:hover{border-color:var(--gold);background:#fcfaf5}.answer.selected{border-color:var(--navy);background:#eef2f7}.answer.correct{border-color:#77b99c;background:#eef8f3}.answer.wrong{border-color:#d98c8c;background:#fff3f3}.quiz-result{text-align:center;padding:35px}.score-circle{width:105px;height:105px;border-radius:50%;border:7px solid #e9dfc9;display:grid;place-items:center;margin:0 auto 18px;font:800 28px Manrope;color:var(--navy)}.resource{display:flex;align-items:flex-start;gap:13px}.resource-icon{width:43px;height:43px;border-radius:13px;background:#eef2f6;display:grid;place-items:center;font-size:18px;flex-shrink:0}.resource p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.resource .text-link{margin-top:8px;padding:0}.footer{background:var(--navy);color:#d9e1e9;padding:30px max(4vw,24px);display:flex;justify-content:space-between;gap:25px;align-items:center}.footer strong{font-family:Manrope,sans-serif;color:#fff}.footer p{font-size:11px;color:#aebdcb;margin:7px 0 0}.footer-links{display:flex;gap:16px;font-size:12px;color:#d4dce5}.modal-backdrop{position:fixed;inset:0;background:#0b1828a8;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;padding:25px;box-shadow:0 25px 80px #0004}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.close{border:0;background:#f1f3f6;border-radius:10px;width:35px;height:35px;font-size:20px;color:var(--navy)}.lesson-content{font-size:13px;line-height:2;color:#506176}.lesson-content h3{margin-top:20px}.lesson-content li{margin:5px 0}.lesson-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.toast{position:fixed;bottom:20px;left:20px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:80;pointer-events:none}.toast.show{opacity:1;transform:none}.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d8dfe7;border-radius:16px}.profile-row{display:flex;align-items:center;gap:12px}.profile-row .avatar{height:48px;width:48px}.profile-row strong{display:block;color:var(--navy)}.profile-row span{font-size:11px;color:var(--muted)}
     @media(max-width:900px){.nav{display:none;position:absolute;top:75px;right:14px;left:14px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav button{text-align:right}.mobile-menu{display:block}.hero{grid-template-columns:1fr;padding:36px}.hero-art{display:none}.path-layout{grid-template-columns:1fr}.side-panel{order:-1}.grid-3{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:600px){.topbar{height:66px;padding:0 15px}.brand-name{font-size:13px}.brand-sub{font-size:10px}.top-actions .icon-btn{display:none}.main{padding:18px 14px 45px}.hero{padding:28px 22px;min-height:auto;border-radius:20px}.hero h1{font-size:31px}.hero p{font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px;gap:9px}.stat-icon{height:36px;width:36px}.stat strong{font-size:18px}.grid-3,.grid-2{grid-template-columns:1fr}.section-head{margin-top:28px;align-items:flex-start}.section-head h2{font-size:21px}.continue{grid-template-columns:1fr}.continue .btn{width:100%}.page-title{padding:20px}.page-title h1{font-size:25px}.task-list{grid-template-columns:1fr}.footer{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.toolbar{align-items:stretch}.search{max-width:none}.question{font-size:18px}}
+@font-face {
+  font-family: 'Droid Arabic Kufi';
+  src: local('Droid Arabic Kufi Bold'), local('DroidArabicKufi-Bold'), url('https://fontlibrary.org/assets/fonts/droid-arabic-kufi/6afbe2c8257159c2fefd1b43cd951ba3/1b89eb34f74a02c0681727faadf48466/DroidArabicKufiBold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Acumin Local';
+  src: local('Acumin Variable Concept'), local('AcuminVariableConcept');
+  font-weight: 100 900;
+  font-stretch: 50% 115%;
+}
+:root {
+  color-scheme: light;
+  --paper: #f8f6f0;
+  --white: #fffdf8;
+  --ink: #151b32;
+  --navy: var(--ink);
+  --muted: #4e5872;
+  --line: #dadde6;
+  --soft: #edefF9;
+  --primary: #324ade;
+  --primary-text: #fff;
+  --accent: #2944bb;
+  --gold: var(--primary);
+  --green: #17634d;
+  --mint: #bff2d8;
+  --footer: #151b32;
+  --shadow: 0 14px 35px #151b3210;
+  --latin: 'Acumin Local', acumin-variable, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #101629;
+  --white: #1a2440;
+  --ink: #f8f6f0;
+  --muted: #bfcae3;
+  --line: #3c4a6f;
+  --soft: #263454;
+  --primary: #a9b8ff;
+  --primary-text: #101629;
+  --accent: #b8c5ff;
+  --green: #bff2d8;
+  --footer: #0d1223;
+  --shadow: 0 14px 35px #04071155;
+}
+body, button, input { font-family: 'Droid Arabic Kufi', Tahoma, sans-serif; font-weight: 700; }
+[lang='en'], .stat strong, .score-circle, #planPercent {
+  font-family: var(--latin);
+  font-weight: 500;
+  font-stretch: 90%;
+  font-variation-settings: 'wght' 500, 'wdth' 90, 'slnt' 0;
+}
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.topbar, .nav, .stat, .card, .continue, .page-title, .search input,
+.filter, .side-panel, .day-phase, .answer, .modal, .empty, .icon-btn, .btn-outline { background: var(--white); }
+.topbar { padding-inline: max(3vw, 18px); }
+.brand { gap: 10px; white-space: nowrap; }
+.brand-name { font: inherit; font-size: 17px; letter-spacing: 0; line-height: 1.4; }
+.brand-sub { font-size: 16px; line-height: 1.1; }
+.brand-symbol { position: relative; width: 41px; height: 35px; flex: 0 0 41px; }
+.brand-symbol::before, .brand-symbol::after {
+  content: ''; position: absolute; width: 23px; height: 13px; border-radius: 4px 3px 3px 4px;
+  border-top: 3px solid var(--mint); background: #324ade; transform: skewY(-22deg);
+}
+.brand-symbol::before { left: 0; bottom: 4px; }
+.brand-symbol::after { right: 0; top: 3px; }
+.nav { gap: 2px; }
+.nav button, .filter, .answer, .lesson-content { color: var(--muted); }
+.nav button { font-weight: 700; white-space: nowrap; }
+.nav button.active, .nav button:hover { background: var(--soft); color: var(--ink); }
+.theme-toggle, #menuBtn { font-family: 'Segoe UI Symbol', sans-serif; }
+.theme-toggle { display: grid; place-items: center; font-size: 22px; }
+.hero {
+  background: var(--white); color: var(--ink); border: 1px solid var(--line);
+  grid-template-columns: 1.12fr .88fr; gap: 32px; padding: clamp(30px, 5vw, 68px);
+  min-height: 380px;
+}
+.hero::after { content: none; }
+.hero h1 { color: var(--ink); font-size: clamp(32px, 5vw, 64px); line-height: 1.45; margin: 0 0 12px; }
+.hero p { color: var(--muted); margin-bottom: 23px; }
+.hero-art { height: 260px; min-height: 0; }
+.ribbon { position: relative; width: min(100%, 360px); aspect-ratio: 1.72; direction: ltr; isolation: isolate; }
+.ribbon span {
+  position: absolute; width: 44%; height: 31%; border-radius: 13px 11px 7px 8px;
+  border-top: 7px solid var(--mint); background: linear-gradient(110deg, #2439a8, #4160ed 83%);
+  box-shadow: 0 13px 22px #11245b38; transform: skewY(-18deg); transform-origin: left bottom;
+  animation: ribbon-rise 180ms cubic-bezier(.2,.65,.3,1) both;
+}
+.ribbon span:nth-child(1) { left: 6%; bottom: 9%; }
+.ribbon span:nth-child(2) { left: 27%; bottom: 32%; animation-delay: 30ms; }
+.ribbon span:nth-child(3) { left: 48%; bottom: 55%; animation-delay: 60ms; }
+@keyframes ribbon-rise { from { opacity: 0; transform: translateY(22px) skewY(-5deg) scaleY(.65); } to { opacity: 1; transform: skewY(-18deg); } }
+.btn-primary, .filter.active, .toast { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+.btn-primary:disabled { opacity: .55; cursor: default; transform: none; }
+.btn-outline { color: var(--ink); }
+.text-link, .course-bottom, .phase-label, .eyebrow, .lesson-status { color: var(--accent); }
+.stat-icon, .course-icon, .resource-icon, .progress-track, .close { background: var(--soft); }
+.card:hover { border-color: var(--accent); }
+.stat strong { font-size: 24px; }
+#planPercent { font-size: 24px; color: var(--ink); }
+.banner-note { background: var(--soft); border-color: var(--line); color: var(--muted); }
+.side-item, .task, .empty { border-color: var(--line); }
+.task.done { background: var(--soft); color: var(--green); }
+.search::before { color: var(--muted); }
+.answer:hover, .answer.selected { border-color: var(--accent); background: var(--soft); }
+.score-circle { border-color: var(--primary); font-size: 31px; }
+.footer { background: var(--footer); }
+@media (max-width: 1040px) { .nav { display: none; position: absolute; top: 100%; right: 14px; left: 14px; padding: 9px; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; } .nav.open { display: flex; } .nav button { text-align: right; } .mobile-menu { display: block; } }
+@media (max-width: 900px) { .main { padding-top: 18px; } .hero { grid-template-columns: 1fr .65fr; gap: 18px; min-height: 250px; padding: 25px 28px; } .hero h1 { font-size: clamp(27px, 4.3vw, 40px); } .hero p { margin-bottom: 15px; } .hero-art { display: flex; height: 155px; } }
+@media (max-width: 600px) { .top-actions :is(.theme-toggle, #menuBtn) { display: grid; place-items: center; } .brand-name { font-size: 14px; } .brand-sub { font-size: 14px; } .hero { grid-template-columns: 1fr; padding: 25px 21px 14px; gap: 0; } .hero-art { height: 130px; } .ribbon { max-width: 205px; } .ribbon span { border-top-width: 4px; } .section-head { flex-wrap: wrap; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
   </style>
 </head>
 <body>
 <div class="shell">
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Beyond Graduation">
-      <div class="brand-mark">BG</div>
-      <div><div class="brand-name">BEYOND GRADUATION</div><div class="brand-sub">من الشهادة إلى الجاهزية المهنية</div></div>
+    <a class="brand" href="#home">
+      <span class="brand-symbol" aria-hidden="true"></span>
+      <div><div class="brand-name">ما بعد التخرج</div><div class="brand-sub" lang="en" dir="ltr">Beyond Graduation</div></div>
     </a>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
       <button class="active" data-page="home">الرئيسية</button>
       <button data-page="paths">المسارات التعليمية</button>
       <button data-page="plan">خطة 90 يومًا</button>
@@ -29,9 +154,8 @@
       <button data-page="resources">المكتبة</button>
     </nav>
     <div class="top-actions">
-      <button class="icon-btn" title="الإشعارات" onclick="notify('لا توجد إشعارات جديدة')">♧</button>
-      <div class="avatar" title="حساب تجريبي">م</div>
-      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="القائمة">☰</button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="الوضع المظلم" aria-pressed="false"><span aria-hidden="true">☼</span></button>
+      <button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="القائمة" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -39,12 +163,11 @@
     <section class="page active" id="page-home">
       <div class="hero">
         <div class="hero-copy">
-          <div class="hero-kicker">✦ مساحة تعلمك تبدأ من هنا</div>
-          <h1>تخرجت؟<br>حان وقت بناء مستقبلك.</h1>
-          <p>الشهادة بداية الطريق، وليست نهايته. اكتسب المهارات التي تحتاجها، أتقن أدوات العمل الحديثة، وتعلّم كيف تقدم نفسك بثقة وتحوّل معرفتك إلى فرص حقيقية.</p>
-          <div class="hero-buttons"><button class="btn btn-gold" onclick="showPage('paths')">ابدأ رحلة التعلم <span>←</span></button><button class="btn btn-light" onclick="showPage('plan')">استكشف خطة 90 يومًا</button></div>
+          <h1>ابدأ خطوتك المهنية</h1>
+          <p>اكتشف مهاراتك، واختر مسارًا، وتقدّم بخطوات عملية.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#quiz">اختبر جاهزيتك <span aria-hidden="true">←</span></a></div>
         </div>
-        <div class="hero-art"><div class="orbit"><div class="orbit-core">BG</div><div class="orbit-tag tag-one">تعلم بذكاء</div><div class="orbit-tag tag-two">اصنع فرصتك</div></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="ribbon"><span></span><span></span><span></span></div></div>
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-icon">▤</div><div><strong id="statCourses">8</strong><span>مسارات تعليمية</span></div></div>
@@ -61,13 +184,13 @@
 
     <section class="page" id="page-paths">
       <div class="page-title"><div class="eyebrow">تعلم وفق احتياجك</div><h1>المسارات التعليمية</h1><p>اختر المهارة التي تريد تطويرها، وابدأ بدروس قصيرة تجمع بين الفهم والتطبيق. يمكنك العودة إلى أي مسار في أي وقت.</p></div>
-      <div class="toolbar"><div class="search"><input id="courseSearch" placeholder="ابحث عن مهارة أو مسار..." /></div><div class="filters" id="courseFilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="شخصي">شخصية</button><button class="filter" data-filter="رقمي">رقمية</button><button class="filter" data-filter="مهني">مهنية</button><button class="filter" data-filter="مستقبل">المستقبل</button></div></div>
+      <div class="toolbar"><div class="search"><input id="courseSearch" aria-label="ابحث عن مهارة أو مسار" placeholder="ابحث عن مهارة أو مسار..." /></div><div class="filters" id="courseFilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="شخصي">شخصية</button><button class="filter" data-filter="رقمي">رقمية</button><button class="filter" data-filter="مهني">مهنية</button><button class="filter" data-filter="مستقبل">المستقبل</button></div></div>
       <div class="grid-3" id="allCourses"></div>
     </section>
 
     <section class="page" id="page-plan">
       <div class="page-title"><div class="eyebrow">من التعلم إلى التطبيق</div><h1>خطة الجاهزية المهنية · 90 يومًا</h1><p>خطة مقترحة تساعدك على تنظيم التعلم. ضع علامة عند إتمام كل مهمة، وسيتم حفظ تقدمك على هذا الجهاز.</p></div>
-      <div class="card" style="margin-bottom:16px"><div class="phase-head"><div><h3 style="margin:0">إنجازك حتى الآن</h3><div class="muted small" id="planCount">0 من 18 مهمة مكتملة</div></div><strong style="font:800 24px Manrope;color:var(--navy)" id="planPercent">0%</strong></div><div class="progress-track" style="height:9px"><div class="progress-fill" id="planBar" style="width:0%"></div></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="phase-head"><div><h3 style="margin:0">إنجازك حتى الآن</h3><div class="muted small" id="planCount">0 من 18 مهمة مكتملة</div></div><strong id="planPercent">0%</strong></div><div class="progress-track" style="height:9px"><div class="progress-fill" id="planBar" style="width:0%"></div></div></div>
       <div id="phases"></div>
     </section>
 
@@ -78,11 +201,11 @@
 
     <section class="page" id="page-resources">
       <div class="page-title"><div class="eyebrow">أدوات تساعدك على الإنجاز</div><h1>مكتبة الأدوات والموارد</h1><p>مجموعة مختارة من الأدوات التي يمكن أن تساعدك في التعلم والعمل. راجع الأسعار والخصائص من مواقعها الرسمية قبل الاشتراك.</p></div>
-      <div class="toolbar"><div class="search"><input id="resourceSearch" placeholder="ابحث عن أداة أو استخدام..." /></div><div class="filters" id="resourceFilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="ذكاء اصطناعي">ذكاء اصطناعي</button><button class="filter" data-filter="إنتاجية">إنتاجية</button><button class="filter" data-filter="تصميم">تصميم وعروض</button><button class="filter" data-filter="تعلم">تعلم</button></div></div>
+      <div class="toolbar"><div class="search"><input id="resourceSearch" aria-label="ابحث عن أداة أو استخدام" placeholder="ابحث عن أداة أو استخدام..." /></div><div class="filters" id="resourceFilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="ذكاء اصطناعي">ذكاء اصطناعي</button><button class="filter" data-filter="إنتاجية">إنتاجية</button><button class="filter" data-filter="تصميم">تصميم وعروض</button><button class="filter" data-filter="تعلم">تعلم</button></div></div>
       <div class="grid-2" id="resourceGrid"></div>
     </section>
   </main>
-  <footer class="footer"><div><strong>BEYOND GRADUATION</strong><p>من الشهادة الجامعية إلى الجاهزية المهنية.</p></div><div class="footer-links"><a href="#home" onclick="showPage('home')">الرئيسية</a><a href="#paths" onclick="showPage('paths')">المسارات</a><a href="#plan" onclick="showPage('plan')">خطة 90 يومًا</a></div><div class="small" style="color:#aebdcb">نسخة أولية تجريبية · 2026</div></footer>
+  <footer class="footer"><div><strong lang="en" dir="ltr">Beyond Graduation</strong><p>من الشهادة الجامعية إلى الجاهزية المهنية.</p></div><div class="footer-links"><a href="#home">الرئيسية</a><a href="#paths">المسارات</a><a href="#plan">خطة 90 يومًا</a></div><div class="small" style="color:#aebdcb">نسخة أولية تجريبية · 2026</div></footer>
 </div>
 <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><div><div class="eyebrow">درس تعليمي</div><h2 id="modalTitle" style="margin-top:9px"></h2><div class="muted small" id="modalMeta"></div></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div><div class="lesson-content" id="modalContent"></div><div class="lesson-actions"><button class="btn btn-primary" id="completeLesson">✓ تحديد الدرس كمكتمل</button><button class="btn btn-outline" onclick="closeModal()">العودة للمسارات</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -146,14 +269,68 @@ let state=JSON.parse(localStorage.getItem('bgState')||'{}');state.done=state.don
 function save(){localStorage.setItem('bgState',JSON.stringify(state));updateStats()}
 function updateStats(){let total=phases.reduce((a,p)=>a+p.tasks.length,0),done=state.done.length,pct=Math.round(done/total*100);document.getElementById('statDone').textContent=done;document.getElementById('statProgress').textContent=pct+'%';document.getElementById('homeProgressBar').style.width=pct+'%';document.getElementById('homeProgressText').textContent=done?`أنجزت ${done} من ${total} مهمة. استمر، أنت تتقدم.`:'لم تبدأ بعد. اختر مهمتك الأولى وابدأ رحلتك.';document.getElementById('planCount').textContent=`${done} من ${total} مهمة مكتملة`;document.getElementById('planPercent').textContent=pct+'%';document.getElementById('planBar').style.width=pct+'%';}
 function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(name==='plan')renderPlan()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+const menuButton = document.getElementById('menuBtn');
+const menu = document.getElementById('nav');
+const pageNames = ['home', 'paths', 'plan', 'quiz', 'resources'];
+const navButtons = [...menu.querySelectorAll('[data-page]')];
+
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+
+function renderRoute(moveFocus = false) {
+  const requested = location.hash.slice(1);
+  const name = pageNames.includes(requested) ? requested : 'home';
+  const section = document.getElementById(`page-${name}`);
+  document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page === section));
+  navButtons.forEach(button => {
+    const current = button.dataset.page === name;
+    button.classList.toggle('active', current);
+    if (current) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  setMenu(false);
+  if (name === 'plan') renderPlan();
+  if (moveFocus) {
+    const title = section.querySelector('h1');
+    title.tabIndex = -1;
+    title.focus({preventScroll: true});
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+}
+
+function showPage(name) {
+  if (location.hash === `#${name}`) renderRoute(true);
+  else location.hash = name;
+}
+
+navButtons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
+menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+window.addEventListener('hashchange', () => renderRoute(true));
+
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101629' : '#f8f6f0';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.title = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع المظلم';
+  themeToggle.firstElementChild.textContent = dark ? '☾' : '☼';
+}
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try { localStorage.setItem('bgTheme', theme); } catch { /* Retain the selection for this page. */ }
+});
+preferredTheme.addEventListener('change', () => { if (!themeChoice()) applyTheme(selectedTheme()); });
+applyTheme(selectedTheme());
+
 function courseCard(c){let done=state.lessons.filter(x=>x.startsWith(c.id+'|')).length;return `<article class="card course-card" onclick="openCourse('${c.id}')"><div class="course-top"><div class="course-icon">${c.icon}</div><span class="course-count">${c.lessons} دروس</span></div><h3>${c.title}</h3><p>${c.desc}</p><div class="course-bottom"><span>${c.level} · ${c.cat}</span><span>${done}/${c.lessons} مكتمل ←</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.round(done/c.lessons*100)}%"></div></div></article>`}
 function renderCourses(){document.getElementById('homeCourses').innerHTML=courses.slice(0,3).map(courseCard).join('');filterCourses()}
 let activeCourseFilter='all';function filterCourses(){let q=(document.getElementById('courseSearch')?.value||'').trim().toLowerCase();let list=courses.filter(c=>(activeCourseFilter==='all'||c.cat===activeCourseFilter)&&(c.title+' '+c.desc+' '+c.cat).toLowerCase().includes(q));document.getElementById('allCourses').innerHTML=list.length?list.map(courseCard).join(''):'<div class="empty" style="grid-column:1/-1">لم نعثر على مسار مطابق لبحثك.</div>'}
 document.getElementById('courseSearch').addEventListener('input',filterCourses);document.querySelectorAll('#courseFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#courseFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCourseFilter=b.dataset.filter;filterCourses()}));
-let currentLesson=null;function openCourse(id){let c=courses.find(x=>x.id===id);let content=c.topics.map(t=>`<div class="card" style="padding:14px;margin-top:10px;cursor:pointer" onclick="openLesson('${id}','${t.replace(/'/g,"\\'")}')"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong style="color:var(--navy);font-size:13px">${t}</strong><div class="muted small" style="margin-top:4px">درس تطبيقي · ${lessonDetails[t]?'متاح الآن':'قريبًا'}</div></div><span style="color:#9a7739">${state.lessons.includes(id+'|'+t)?'✓ مكتمل':'←'}</span></div></div>`).join('');document.getElementById('modalTitle').textContent=c.title;document.getElementById('modalMeta').textContent=`${c.lessons} دروس مقترحة · المستوى ${c.level}`;document.getElementById('modalContent').innerHTML=`<p>${c.desc}</p><h3>محتويات المسار</h3>${content}<p class="muted small" style="margin-top:16px">اختر درسًا لعرض الشرح والتمرين.</p>`;document.getElementById('completeLesson').style.display='none';document.getElementById('lessonModal').classList.add('open')}
+let currentLesson=null;function openCourse(id){let c=courses.find(x=>x.id===id);let content=c.topics.map(t=>`<div class="card" style="padding:14px;margin-top:10px;cursor:pointer" onclick="openLesson('${id}','${t.replace(/'/g,"\\'")}')"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong style="color:var(--navy);font-size:13px">${t}</strong><div class="muted small" style="margin-top:4px">درس تطبيقي · ${lessonDetails[t]?'متاح الآن':'قريبًا'}</div></div><span class="lesson-status">${state.lessons.includes(id+'|'+t)?'✓ مكتمل':'←'}</span></div></div>`).join('');document.getElementById('modalTitle').textContent=c.title;document.getElementById('modalMeta').textContent=`${c.lessons} دروس مقترحة · المستوى ${c.level}`;document.getElementById('modalContent').innerHTML=`<p>${c.desc}</p><h3>محتويات المسار</h3>${content}<p class="muted small" style="margin-top:16px">اختر درسًا لعرض الشرح والتمرين.</p>`;document.getElementById('completeLesson').style.display='none';document.getElementById('lessonModal').classList.add('open')}
 function openLesson(id,title){currentLesson={id,title};let detail=lessonDetails[title];document.getElementById('modalTitle').textContent=title;document.getElementById('modalMeta').textContent=courses.find(c=>c.id===id).title;document.getElementById('modalContent').innerHTML=detail?`<h3>ماذا ستتعلم؟</h3><p>${detail[0]}</p><h3>شرح عملي</h3><p>${detail[1]}</p><h3>مهمتك التطبيقية</h3><p>${detail[2]}</p><div class="banner-note">نصيحة: لا تنتقل إلى المهارة التالية قبل أن تنفذ التمرين بنفسك وتحتفظ بناتج عملك.</div>`:`<p>هذا الدرس ضمن المسار المقترح، وسيتم إضافة محتواه التفصيلي في تحديث لاحق.</p>`;let key=id+'|'+title;let btn=document.getElementById('completeLesson');btn.style.display='inline-flex';btn.textContent=state.lessons.includes(key)?'✓ الدرس مكتمل':'✓ تحديد الدرس كمكتمل';btn.disabled=state.lessons.includes(key);btn.onclick=()=>{if(!state.lessons.includes(key)){state.lessons.push(key);save();btn.textContent='✓ الدرس مكتمل';btn.disabled=true;notify('تم حفظ إنجاز الدرس على هذا الجهاز');renderCourses()}}}
 function closeModal(){document.getElementById('lessonModal').classList.remove('open')}document.getElementById('lessonModal').addEventListener('click',e=>{if(e.target.id==='lessonModal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function renderPlan(){let html='';let idx=0;phases.forEach((p,i)=>{let count=p.tasks.filter(t=>state.done.includes(t)).length;html+=`<section class="day-phase"><div class="phase-head"><div><div class="phase-label">${p.range}</div><h3 style="margin:4px 0">${p.title}</h3></div><div class="phase-meta">${count}/${p.tasks.length} مهام</div></div><p class="muted small" style="line-height:1.8;margin:0">${p.desc}</p><div class="task-list">${p.tasks.map(t=>{let checked=state.done.includes(t);return `<label class="task ${checked?'done':''}"><input type="checkbox" ${checked?'checked':''} onchange="toggleTask(this,'${encodeURIComponent(t)}')"><span>${t}</span></label>`}).join('')}</div></section>`});document.getElementById('phases').innerHTML=html;updateStats()}
@@ -168,8 +345,8 @@ const questions=[
  {q:'كيف تتعامل مع ملاحظة نقدية على عملك؟',a:['أرفضها مباشرة','أفهم المقصود وأطلب مثالًا وأحدد ما يمكن تحسينه','أتجاهلها دون تفكير'],c:1},
  {q:'ما أفضل بداية لفكرة مشروع؟',a:['استثمار مبلغ كبير فورًا','التحقق من وجود مشكلة وطلب حقيقي واختبار حل صغير','اختيار الفكرة لأنها تعجبني فقط'],c:1}
 ];let qIndex=0,answers=[];function renderQuestion(){let q=questions[qIndex];document.getElementById('questionCount').textContent=`السؤال ${qIndex+1} من ${questions.length}`;document.getElementById('questionText').textContent=q.q;document.getElementById('quizProgress').style.width=((qIndex+1)/questions.length*100)+'%';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer ${answers[qIndex]===i?'selected':''}" onclick="chooseAnswer(${i})">${a}</button>`).join('');document.getElementById('nextQuestion').disabled=answers[qIndex]===undefined;document.getElementById('nextQuestion').textContent=qIndex===questions.length-1?'عرض النتيجة':'التالي ←'}function chooseAnswer(i){answers[qIndex]=i;renderQuestion()}document.getElementById('nextQuestion').addEventListener('click',()=>{if(answers[qIndex]===undefined)return;if(qIndex<questions.length-1){qIndex++;renderQuestion()}else showQuizResult()});function showQuizResult(){let score=answers.filter((a,i)=>a===questions[i].c).length;let pct=Math.round(score/questions.length*100);let label=pct>=88?'بداية قوية':pct>=63?'لديك أساس جيد':'لديك مساحة واضحة للتطوير';let advice=pct>=88?'حافظ على الممارسة وابدأ ببناء مشاريع تثبت مهاراتك.':pct>=63?'ركز على المهارات التي شعرت بالتردد فيها، ثم أعد التقييم بعد التدريب.':'ابدأ بالأساسيات وخطة التسعين يومًا، وطبّق مهمة صغيرة كل أسبوع.';document.getElementById('quizArea').innerHTML=`<div class="quiz-result"><div class="score-circle">${score}/${questions.length}</div><div class="eyebrow" style="justify-content:center">نتيجتك الإرشادية</div><h2 style="margin:12px 0">${label}</h2><p class="muted" style="line-height:1.9">${advice}</p><div class="banner-note" style="text-align:right">هذه النتيجة مبنية على إجاباتك في اختبار تمهيدي قصير، ولا تمثل قياسًا معتمدًا للكفاءة أو ضمانًا للجاهزية الوظيفية.</div><div style="display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn btn-primary" onclick="showPage('plan')">ابدأ خطة 90 يومًا</button><button class="btn btn-outline" onclick="resetQuiz()">إعادة الاختبار</button></div></div>`}function resetQuiz(){qIndex=0;answers=[];document.getElementById('quizArea').innerHTML=`<div class="question-count" id="questionCount"></div><div class="progress-track" style="margin:0 0 24px"><div class="progress-fill" id="quizProgress"></div></div><div class="question" id="questionText"></div><div class="answers" id="answers"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px"><span class="muted small">اختر الإجابة الأقرب إلى واقعك.</span><button class="btn btn-primary" id="nextQuestion" disabled>التالي ←</button></div>`;document.getElementById('nextQuestion').addEventListener('click',()=>{if(answers[qIndex]===undefined)return;if(qIndex<questions.length-1){qIndex++;renderQuestion()}else showQuizResult()});renderQuestion()}
-let activeResourceFilter='all';function renderResources(){let q=(document.getElementById('resourceSearch')?.value||'').toLowerCase();let list=resources.filter(r=>(activeResourceFilter==='all'||r.cat===activeResourceFilter)&&(r.name+' '+r.desc+' '+r.cat).toLowerCase().includes(q));document.getElementById('resourceGrid').innerHTML=list.map(r=>`<article class="card resource"><div class="resource-icon">${r.icon}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:10px"><h3 style="margin:0">${r.name}</h3><span class="muted small">${r.cat}</span></div><p style="margin-top:8px">${r.desc}</p><a class="text-link" href="${r.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block">زيارة الموقع الرسمي ↗</a></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">لا توجد نتائج مطابقة.</div>'}document.getElementById('resourceSearch').addEventListener('input',renderResources);document.querySelectorAll('#resourceFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#resourceFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeResourceFilter=b.dataset.filter;renderResources()}));
-renderCourses();renderPlan();renderResources();renderQuestion();updateStats();
+let activeResourceFilter='all';function renderResources(){let q=(document.getElementById('resourceSearch')?.value||'').toLowerCase();let list=resources.filter(r=>(activeResourceFilter==='all'||r.cat===activeResourceFilter)&&(r.name+' '+r.desc+' '+r.cat).toLowerCase().includes(q));document.getElementById('resourceGrid').innerHTML=list.map(r=>`<article class="card resource"><div class="resource-icon">${r.icon}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:10px"><h3 lang="en" dir="ltr" style="margin:0">${r.name}</h3><span class="muted small">${r.cat}</span></div><p style="margin-top:8px">${r.desc}</p><a class="text-link" href="${r.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block">زيارة الموقع الرسمي ↗</a></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">لا توجد نتائج مطابقة.</div>'}document.getElementById('resourceSearch').addEventListener('input',renderResources);document.querySelectorAll('#resourceFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#resourceFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeResourceFilter=b.dataset.filter;renderResources()}));
+renderCourses();renderPlan();renderResources();renderQuestion();updateStats();renderRoute();
 </script>
 </body>
 </html>
